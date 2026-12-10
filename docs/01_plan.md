@@ -6,7 +6,7 @@
 
 ## Aplikasi
 
-**PlotION** adalah aplikasi berbasis terminal (CLI) untuk mencatat dan memantau penugasan liputan. Koordinator liputan mencatat liputan beserta reporter dan redakturnya, kru memperbarui status, dan aplikasi menampilkan liputan yang melewati deadline. Untuk liputan yang terlambat, aplikasi membuat pesan pengingat untuk kru terkait berdasarkan nomor telepon yang tersimpan. Semua data tersimpan di file JSON.
+**PlotION** adalah aplikasi berbasis terminal (CLI) untuk mencatat dan memantau penugasan liputan. Koordinator liputan mencatat liputan beserta reporter dan redakturnya, kru memperbarui status, dan aplikasi menampilkan liputan yang melewati deadline. Untuk liputan yang terlambat, aplikasi membuat pesan pengingat untuk kru terkait berdasarkan nomor telepon yang tersimpan. Saat dibuka, pengguna memilih kode kru, dan role-nya (koordinator, redaktur, atau reporter) menentukan fitur yang boleh dipakai. Semua data tersimpan di file JSON.
 
 | Item | Keterangan |
 |------|------------|
@@ -22,7 +22,7 @@
 
 **Problem:** Penugasan liputan dicatat di spreadsheet bersama. Spreadsheet tidak mencegah data yang salah: penulisan nilai yang sama bisa berbeda-beda, dan banyak baris punya status atau tanggal yang kosong. Koordinator harus memeriksa semua baris satu per satu untuk menemukan liputan yang lewat deadline, lalu menghubungi kru satu per satu untuk mengingatkan.
 
-**Users:** Koordinator liputan, reporter, dan redaktur yang bekerja lewat laptop. Karena dipakai secara lokal di terminal, aplikasi tidak menggunakan sistem login.
+**Users:** Koordinator liputan, reporter, dan redaktur yang bekerja lewat laptop. Karena dipakai secara lokal di terminal, pengguna memilih kode kru tanpa password.
 
 **Solusi:** Data liputan, reporter, dan redaktur dihimpun di satu tempat dengan input yang divalidasi. Liputan yang lewat deadline ditampilkan otomatis, dan aplikasi menyiapkan pesan pengingat untuk kru yang bersangkutan.
 
@@ -43,8 +43,8 @@ Plan -> Requirements -> Use Case -> Sprint 1 (Design, Code, Test) -> Sprint 2 (D
 
 | Sprint | Fitur |
 |--------|-------|
-| 1 | Tambah dan lihat kru, tambah dan lihat liputan, simpan dan muat JSON |
-| 2 | Ubah status, hapus, cari, deadline lewat, pengingat |
+| 1 | Tambah dan lihat kru, pilih kode kru dan role, tambah dan lihat liputan, simpan dan muat JSON |
+| 2 | Ubah status, hapus, cari, deadline lewat, pengingat, pembatasan hak akses per role |
 
 ---
 
@@ -52,8 +52,8 @@ Plan -> Requirements -> Use Case -> Sprint 1 (Design, Code, Test) -> Sprint 2 (D
 
 | Anggota | NRP | Tugas utama |
 |---------|-----|-------------|
-| Asher Yedijah Hoesono | 5025251106 | Plan, requirements, code (liputan, status, deadline, pengingat), testing |
-| Nabil Khairie | 5025251066 | Use case, design, code (kru, penyimpanan, daftar, cari, hapus), testing |
+| Asher Yedijah Hoesono | 5025251106 | Plan, requirements, code (liputan, status, deadline, pengingat, hak akses), testing |
+| Nabil Khairie | 5025251066 | Use case, design, code (kru, pilih role, penyimpanan, daftar, cari, hapus), testing |
 
 ---
 
