@@ -196,7 +196,7 @@ Perpindahan lain ditolak, termasuk melompati tahap (misalnya Assigned langsung k
   1. Koordinator memasukkan judul, tanggal liputan, dan deadline publish.
   2. Koordinator memasukkan kode reporter yang ditugaskan.
   3. Koordinator memasukkan kode redaktur yang ditugaskan.
-  4. Aplikasi memeriksa semua isian: judul terisi, format tanggal valid, deadline publish tidak lebih awal daripada tanggal liputan (asumsi A1 pada `02_requirements.md`), serta role reporter dan redaktur sesuai.
+  4. Aplikasi memeriksa semua isian: judul terisi, format tanggal valid, deadline publish tidak lebih awal daripada tanggal liputan (aturan bisnis pada R5), serta role reporter dan redaktur sesuai.
   5. Aplikasi menyimpan liputan dengan status Assigned dan menampilkan konfirmasi.
 - **Wrong input:**
   - Judul kosong: aplikasi menampilkan "Judul tidak boleh kosong".
@@ -259,10 +259,6 @@ Perpindahan lain ditolak, termasuk melompati tahap (misalnya Assigned langsung k
 - UC09 dan UC10 memakai aturan lewat deadline yang sama, tetapi keduanya perintah yang berdiri sendiri. Karena itu tidak ada relasi `<<include>>` di antara keduanya.
 
 ## Asumsi dan Usulan
-
-Asumsi yang perlu dikonfirmasi:
-
-- A1: Deadline publish tidak boleh lebih awal daripada tanggal liputan (lihat `02_requirements.md`). Aturan ini baru dan dipakai pada UC07.
 
 Asumsi yang dipakai agar spesifikasi lengkap, dan belum tertulis pada requirement:
 
