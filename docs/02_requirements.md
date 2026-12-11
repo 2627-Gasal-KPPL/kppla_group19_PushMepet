@@ -8,7 +8,7 @@
 | R2 | Setelah kru berhasil diidentifikasi, aplikasi hanya mengizinkan fitur sesuai role-nya dan menolak fitur di luar hak role tersebut |
 | R3 | Koordinator dapat menambah kru dengan kode kru, nama, role, dan nomor telepon. Kode kru tidak boleh sama dengan kru lain |
 | R4 | Koordinator dapat melihat daftar kru |
-| R5 | Koordinator dapat menambah liputan dengan judul, tanggal liputan, deadline publish, serta reporter dan redaktur yang ditugaskan. Status awal liputan adalah Assigned. Deadline publish tidak boleh lebih awal daripada tanggal liputan (asumsi A1) |
+| R5 | Koordinator dapat menambah liputan dengan judul, tanggal liputan, deadline publish, serta reporter dan redaktur yang ditugaskan. Status awal liputan adalah Assigned. Deadline publish tidak boleh lebih awal daripada tanggal liputan |
 | R6 | Koordinator dapat melihat semua liputan. Reporter dan redaktur hanya dapat melihat liputan yang ditugaskan kepadanya |
 | R7 | Reporter dapat mengubah status liputan yang ditugaskan kepadanya dari Assigned ke Writing dan dari Writing ke Editing |
 | R8 | Redaktur dapat mengubah status liputan yang ditugaskan kepadanya dari Editing ke Published |
@@ -25,9 +25,4 @@
 - Redaktur hanya dapat mengubah status dari Editing ke Published.
 - Published adalah status akhir. Status tersebut tidak dapat diubah lagi.
 - Koordinator tidak dapat memperbarui status penulisan maupun penyuntingan.
-
-## Asumsi yang Perlu Dikonfirmasi
-
-| ID | Asumsi |
-|----|--------|
-| A1 | Deadline publish tidak boleh lebih awal daripada tanggal liputan. Aturan ini belum disepakati sebelumnya |
+- Deadline publish tidak boleh lebih awal daripada tanggal liputan.
