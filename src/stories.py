@@ -1,4 +1,4 @@
-"""Liputan PlotION: menambah dan melihat liputan (R5, R6)."""
+"""Liputan PlotION: tambah, lihat, dan cari liputan (R5, R6, R10)."""
 
 from functools import partial
 
@@ -18,6 +18,9 @@ DEADLINE_ERROR = "Deadline publish tidak boleh lebih awal daripada tanggal liput
 MISSING_CREW_ERROR = (
     "Reporter atau redaktur belum terdaftar. Tambahkan kru dengan add-crew"
 )
+STORY_NOT_FOUND_ERROR = "Liputan tidak ditemukan"
+EMPTY_KEYWORD_ERROR = "Kata kunci tidak boleh kosong"
+SEARCH_PROMPT = "Cari judul (Enter untuk lewati): "
 
 
 def _to_title(text):
@@ -96,6 +99,16 @@ def visible_stories(store, user):
     return [story for story in store["liputan"] if story[user["role"]] == user["kode"]]
 
 
+def search_stories(store, user, keyword):
+    """UC02.01: liputan yang judulnya memuat kata kunci, dari yang terlihat (R10)."""
+    needle = keyword.lower()
+    return [
+        story
+        for story in visible_stories(store, user)
+        if needle in story["judul"].lower()
+    ]
+
+
 def _crew_label(store, code):
     crew = find_crew(store, code)
     return f"{crew['nama']} ({code})" if crew else code
@@ -113,11 +126,37 @@ def _story_row(store, story):
     )
 
 
+def _ask_keyword():
+    """Mengembalikan kata kunci, atau None jika kru menekan Enter untuk melewati."""
+    while True:
+        text = input(SEARCH_PROMPT)
+        if not text:
+            return None
+        if text.strip():
+            return text.strip()
+        print(EMPTY_KEYWORD_ERROR)
+
+
+def _print_stories(store, stories):
+    headers = ("No", "Judul", "Tanggal", "Deadline", "Reporter", "Redaktur", "Status")
+    print_table(headers, [_story_row(store, story) for story in stories])
+
+
+def _show_search_result(store, user, keyword):
+    found = search_stories(store, user, keyword)
+    if found:
+        _print_stories(store, found)
+    else:
+        print(STORY_NOT_FOUND_ERROR)
+
+
 def list_stories(store, user):
-    """UC02: menampilkan liputan yang boleh dilihat beserta nomornya (R6)."""
+    """UC02: daftar liputan sesuai role (R6), lalu pencarian opsional (R10)."""
     stories = visible_stories(store, user)
     if not stories:
         print("Belum ada liputan")
         return
-    headers = ("No", "Judul", "Tanggal", "Deadline", "Reporter", "Redaktur", "Status")
-    print_table(headers, [_story_row(store, story) for story in stories])
+    _print_stories(store, stories)
+    keyword = _ask_keyword()
+    if keyword is not None:
+        _show_search_result(store, user, keyword)
