@@ -1,5 +1,6 @@
-"""Liputan PlotION: tambah, lihat, cari, hapus, dan ubah status (R5 sampai R10)."""
+"""Liputan PlotION: kelola liputan dan pantau deadline (R5 sampai R11)."""
 
+from datetime import date
 from functools import partial
 
 from crew import ask, find_crew, normalize_code, print_table
@@ -280,3 +281,23 @@ def update_editing_status(store, user, number_text, status_text):
         print(error)
         return
     _change_status(store, story, target)
+
+
+def is_late(story, today):
+    """Lewat deadline: deadline sebelum tanggal yang diberikan dan belum Published."""
+    deadline = date.fromisoformat(story["deadline_publish"])
+    return deadline < today and story["status"] != STATUS_PUBLISHED
+
+
+def _late_stories(store):
+    today = date.today()
+    return [story for story in store["liputan"] if is_late(story, today)]
+
+
+def list_late_stories(store):
+    """UC09: menampilkan liputan yang lewat deadline (R11)."""
+    stories = _late_stories(store)
+    if not stories:
+        print("Tidak ada liputan yang lewat deadline")
+        return
+    _print_stories(store, stories)
