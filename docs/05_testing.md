@@ -77,6 +77,34 @@ Semua data adalah data dummy. Liputan 3 memakai tanggal hari ini untuk menguji b
 | T39 | R9, R13 | Ketik `delete 5` lalu jawab `y`, kemudian `add-story` dengan judul `Liputan Baru`, tanggal liputan `2000-01-01`, deadline `2099-12-31`, reporter `r01`, redaktur `e01` | Liputan 5 (berstatus Published) terhapus dengan konfirmasi. Liputan baru bernomor 6 karena nomor 5 tidak dipakai ulang, dan `next_nomor_liputan` menjadi 7 | Tampil `"Liputan 5 dihapus"` dan `"Liputan 6 ditambahkan"`. JSON berisi nomor 1, 2, 3, 4, 6 dengan `next_nomor_liputan` 7 | Pass |
 | T40 | R9 | Sebagai `K01`, ketik `delete abc`, `delete 99`, dan `delete` | Ditolak dengan `"Nomor harus berupa angka"`, `"Liputan tidak ditemukan"`, dan `"Format: delete <nomor>"`, serta data tidak berubah | Ketiga pesan tampil dan jumlah liputan tetap 5 | Pass |
 
+## Run 2 (T1 sampai T40)
+
+Run 2 menjalankan ulang seluruh test case Run 1 terhadap kode final di `src/`, lewat `python src/plotion.py` dengan urutan dan data yang sama. Tidak ada perubahan kode antara Run 1 dan Run 2, karena Run 1 tidak menemukan test yang gagal. Satu-satunya perubahan input: test Sprint 1 yang menampilkan daftar liputan (T13, T15, T17) ditambah Enter pada prompt `Cari judul (Enter untuk lewati):` yang muncul sejak Sprint 2. T5 tidak berubah karena prompt tersebut tidak tampil saat daftar liputan kosong. Test Sprint 2 (T22 sampai T40) sudah memuat prompt itu sejak Run 1.
+
+| ID | Req | Input | Result |
+| --- | --- | --- | --- |
+| T1 | R13 | Input sama dengan Run 1 | Pass |
+| T2 | R1 | Input sama dengan Run 1 | Pass |
+| T3 | R1 | Input sama dengan Run 1 | Pass |
+| T4 | R4 | Input sama dengan Run 1 | Pass |
+| T5 | R6 | Input sama dengan Run 1 | Pass |
+| T8 | R3 | Input sama dengan Run 1 | Pass |
+| T9 | R3, R13 | Input sama dengan Run 1 | Pass |
+| T13 | R6 | Ditambah Enter pada prompt `Cari judul` | Pass |
+| T14 | R13 | Input sama dengan Run 1 | Pass |
+| T15 | R6 | Ditambah Enter pada prompt `Cari judul` | Pass |
+| T17 | R6 | Ditambah Enter pada prompt `Cari judul` | Pass |
+| T19 | R13 | Input sama dengan Run 1 | Pass |
+| T20 | R13 | Input sama dengan Run 1 | Pass |
+| T21 | R13 | Input sama dengan Run 1 | Pass |
+| T22 | R10 | Input sama dengan Run 1 | Pass |
+| T23 | R10 | Input sama dengan Run 1 | Pass |
+| T24 | R10 | Input sama dengan Run 1 | Pass |
+| T25 | R10 | Input sama dengan Run 1 | Pass |
+| T38 | R9 | Input sama dengan Run 1 | Pass |
+| T39 | R9, R13 | Input sama dengan Run 1 | Pass |
+| T40 | R9 | Input sama dengan Run 1 | Pass |
+
 ## Summary
 
 - Run 1 - Sprint 1: 21 test case. 21 pass, 0 fail.
