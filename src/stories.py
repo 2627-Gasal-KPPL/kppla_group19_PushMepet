@@ -1,4 +1,4 @@
-"""Liputan PlotION: kelola liputan dan pantau deadline (R5 sampai R11)."""
+"""Liputan PlotION: kelola liputan dan pantau deadline (R5 sampai R12)."""
 
 from datetime import date
 from functools import partial
@@ -301,3 +301,27 @@ def list_late_stories(store):
         print("Tidak ada liputan yang lewat deadline")
         return
     _print_stories(store, stories)
+
+
+def _reminder_message(store, story, code):
+    crew = find_crew(store, code)
+    recipient = f"{crew['nama']} ({crew['telepon']})" if crew else code
+    return (
+        f'Untuk {recipient}: Liputan "{story["judul"]}" melewati deadline publish '
+        f"{story['deadline_publish']}. Status saat ini: {story['status']}."
+    )
+
+
+def show_reminders(store):
+    """UC10: pesan pengingat untuk reporter dan redaktur liputan terlambat (R12).
+
+    Pesan hanya ditampilkan, tidak dikirim.
+    """
+    stories = _late_stories(store)
+    if not stories:
+        print("Tidak ada pengingat")
+        return
+    for story in stories:
+        # Nama role sama dengan nama field liputan: "reporter" dan "redaktur".
+        for role in (ROLE_REPORTER, ROLE_EDITOR):
+            print(_reminder_message(store, story, story[role]))
