@@ -88,12 +88,19 @@ Run 2 menjalankan ulang seluruh test case Run 1 terhadap kode final di `src/`, l
 | T3 | R1 | Input sama dengan Run 1 | Pass |
 | T4 | R4 | Input sama dengan Run 1 | Pass |
 | T5 | R6 | Input sama dengan Run 1 | Pass |
+| T6 | R5 | Input sama dengan Run 1 | Pass |
+| T7 | - | Input sama dengan Run 1 | Pass |
 | T8 | R3 | Input sama dengan Run 1 | Pass |
 | T9 | R3, R13 | Input sama dengan Run 1 | Pass |
+| T10 | R5 | Input sama dengan Run 1 | Pass |
+| T11 | R5 | Input sama dengan Run 1 | Pass |
+| T12 | R5, R13 | Input sama dengan Run 1 | Pass |
 | T13 | R6 | Ditambah Enter pada prompt `Cari judul` | Pass |
 | T14 | R13 | Input sama dengan Run 1 | Pass |
 | T15 | R6 | Ditambah Enter pada prompt `Cari judul` | Pass |
+| T16 | R2 | Input sama dengan Run 1 | Pass |
 | T17 | R6 | Ditambah Enter pada prompt `Cari judul` | Pass |
+| T18 | R2 | Input sama dengan Run 1 | Pass |
 | T19 | R13 | Input sama dengan Run 1 | Pass |
 | T20 | R13 | Input sama dengan Run 1 | Pass |
 | T21 | R13 | Input sama dengan Run 1 | Pass |
@@ -101,6 +108,18 @@ Run 2 menjalankan ulang seluruh test case Run 1 terhadap kode final di `src/`, l
 | T23 | R10 | Input sama dengan Run 1 | Pass |
 | T24 | R10 | Input sama dengan Run 1 | Pass |
 | T25 | R10 | Input sama dengan Run 1 | Pass |
+| T26 | R7 | Input sama dengan Run 1 | Pass |
+| T27 | R7 | Input sama dengan Run 1 | Pass |
+| T28 | R7 | Input sama dengan Run 1 | Pass |
+| T29 | R8 | Input sama dengan Run 1 | Pass |
+| T30 | R8 | Input sama dengan Run 1 | Pass |
+| T31 | R2, R7 | Input sama dengan Run 1 | Pass |
+| T32 | R11 | Input sama dengan Run 1 | Pass |
+| T33 | R12 | Input sama dengan Run 1 | Pass |
+| T34 | R2 | Input sama dengan Run 1 | Pass |
+| T35 | R7 | Input sama dengan Run 1 | Pass |
+| T36 | R8 | Input sama dengan Run 1 | Pass |
+| T37 | R11, R12 | Input sama dengan Run 1 | Pass |
 | T38 | R9 | Input sama dengan Run 1 | Pass |
 | T39 | R9, R13 | Input sama dengan Run 1 | Pass |
 | T40 | R9 | Input sama dengan Run 1 | Pass |
@@ -109,3 +128,4 @@ Run 2 menjalankan ulang seluruh test case Run 1 terhadap kode final di `src/`, l
 
 - Run 1 - Sprint 1: 21 test case. 21 pass, 0 fail.
 - Run 1 - Sprint 2: 19 test case. 19 pass, 0 fail.
+- Run 2 - T1 sampai T40: 40 test case. 40 pass, 0 fail.
