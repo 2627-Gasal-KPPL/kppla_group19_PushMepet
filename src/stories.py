@@ -1,4 +1,4 @@
-"""Liputan PlotION: tambah, lihat, cari, dan hapus liputan (R5, R6, R9, R10)."""
+"""Liputan PlotION: tambah, lihat, cari, hapus, dan ubah status (R5 sampai R10)."""
 
 from functools import partial
 
@@ -9,6 +9,7 @@ from storage import (
     ROLE_EDITOR,
     ROLE_REPORTER,
     STATUS_ASSIGNED,
+    STATUSES,
     parse_date,
     save_data,
 )
@@ -22,6 +23,19 @@ STORY_NOT_FOUND_ERROR = "Liputan tidak ditemukan"
 EMPTY_KEYWORD_ERROR = "Kata kunci tidak boleh kosong"
 SEARCH_PROMPT = "Cari judul (Enter untuk lewati): "
 NUMBER_ERROR = "Nomor harus berupa angka"
+
+ACCESS_DENIED_ERROR = "Akses ditolak"
+UNKNOWN_STATUS_ERROR = "Status tidak dikenal"
+TRANSITION_ERROR = "Perpindahan status tidak diizinkan"
+NOT_SUBMITTED_ERROR = "Tulisan belum diserahkan reporter"
+ALREADY_PUBLISHED_ERROR = "Liputan sudah diterbitkan"
+
+# Urutan STATUSES: Assigned, Writing, Editing, Published.
+STATUS_WRITING, STATUS_EDITING, STATUS_PUBLISHED = STATUSES[1:]
+REPORTER_TRANSITIONS = {
+    STATUS_ASSIGNED: STATUS_WRITING,
+    STATUS_WRITING: STATUS_EDITING,
+}
 
 
 def _to_title(text):
@@ -194,3 +208,75 @@ def delete_story(store, number_text):
         store["liputan"].insert(position, story)
         return
     print(f"Liputan {story['nomor']} dihapus")
+
+
+def _to_status(text):
+    for status in STATUSES:
+        if status.lower() == text.lower():
+            return status
+    raise ValueError(UNKNOWN_STATUS_ERROR)
+
+
+def _transition_error(allowed_status):
+    if allowed_status is None:
+        return TRANSITION_ERROR
+    return f"{TRANSITION_ERROR}. Status yang boleh: {allowed_status}"
+
+
+def _find_owned_story(store, user, number_text):
+    """Liputan harus ada dan ditugaskan kepada kru ini (reporter atau redaktur)."""
+    story = _find_story(store, number_text)
+    # Nama role sama dengan nama field liputan: "reporter" dan "redaktur".
+    if story[user["role"]] != user["kode"]:
+        raise ValueError(ACCESS_DENIED_ERROR)
+    return story
+
+
+def _to_reporter_target(story, status_text):
+    target = _to_status(status_text)
+    allowed = REPORTER_TRANSITIONS.get(story["status"])
+    if target != allowed:
+        raise ValueError(_transition_error(allowed))
+    return target
+
+
+def _to_editor_target(story, status_text):
+    target = _to_status(status_text)
+    if story["status"] in (STATUS_ASSIGNED, STATUS_WRITING):
+        raise ValueError(NOT_SUBMITTED_ERROR)
+    if story["status"] == STATUS_PUBLISHED:
+        raise ValueError(ALREADY_PUBLISHED_ERROR)
+    if target != STATUS_PUBLISHED:
+        raise ValueError(_transition_error(STATUS_PUBLISHED))
+    return target
+
+
+def _change_status(store, story, target):
+    previous = story["status"]
+    story["status"] = target
+    if not save_data(store):
+        story["status"] = previous
+        return
+    print(f"Status liputan {story['nomor']} menjadi {target}")
+
+
+def update_writing_status(store, user, number_text, status_text):
+    """UC03: reporter memajukan status liputannya sampai Editing (R7)."""
+    try:
+        story = _find_owned_story(store, user, number_text)
+        target = _to_reporter_target(story, status_text)
+    except ValueError as error:
+        print(error)
+        return
+    _change_status(store, story, target)
+
+
+def update_editing_status(store, user, number_text, status_text):
+    """UC04: redaktur menerbitkan liputannya yang berstatus Editing (R8)."""
+    try:
+        story = _find_owned_story(store, user, number_text)
+        target = _to_editor_target(story, status_text)
+    except ValueError as error:
+        print(error)
+        return
+    _change_status(store, story, target)
