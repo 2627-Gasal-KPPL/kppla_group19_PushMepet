@@ -28,6 +28,43 @@ Pengujian dijalankan langsung melalui `python src/plotion.py` untuk fitur Sprint
 | T20 | R13 | Isi `data/plotion.json` dengan JSON rusak (`{bad json`) lalu jalankan aplikasi | Menampilkan pesan file data rusak, keluar dengan kode error `1`, dan file tidak ditimpa | Pesan error tampil, exit code `1`, isi file tetap `{bad json` | Pass |
 | T21 | R13 | Isi `data/plotion.json` dengan skema tidak valid (`next_nomor_liputan <= nomor`) lalu jalankan aplikasi | Menampilkan pesan file data rusak, keluar dengan kode error `1`, dan file tidak ditimpa | Pesan error tampil, exit code `1`, isi file tidak berubah | Pass |
 
+## Run 1 - Sprint 2 (R7 sampai R12)
+
+Pengujian dijalankan langsung melalui `python src/plotion.py` untuk fitur Sprint 2 (`UC02.01`, `UC03`, `UC04`, `UC08`, `UC09`, `UC10`). Test case dijalankan berurutan mulai dari T22: data dari test sebelumnya dipakai oleh test berikutnya. Test yang diakhiri dengan `exit` menyimpan perubahan ke `data/plotion.json`.
+
+Sejak Sprint 2, `list` menampilkan prompt `Cari judul (Enter untuk lewati):` setelah daftar. Test Sprint 1 yang memakai `list` dijalankan ulang pada Run 2 dengan menekan Enter pada prompt tersebut.
+
+Persiapan sebelum T22: hapus `data/plotion.json`, jalankan aplikasi, lalu masuk sebagai `K01`. Tambahkan kru dengan `add-crew`:
+
+| Kode | Nama | Role | Telepon |
+| --- | --- | --- | --- |
+| R01 | Rani Reporter | reporter | 0811 |
+| R02 | Raka Reporter | reporter | 0812 |
+| E01 | Eko Redaktur | redaktur | 0813 |
+| E02 | Edo Redaktur | redaktur | 0814 |
+
+Tambahkan liputan dengan `add-story`. Tanggal liputan semuanya `2000-01-01`:
+
+| No | Judul | Deadline publish | Reporter | Redaktur |
+| --- | --- | --- | --- | --- |
+| 1 | Liputan Wisuda ITS | 2000-01-05 | R01 | E01 |
+| 2 | Liputan Seminar KPPL | 2099-12-31 | R02 | E01 |
+| 3 | Rapat Redaksi | tanggal hari ini | R01 | E01 |
+| 4 | Berita Kampus | 2000-01-02 | R02 | E02 |
+| 5 | Berita Penyuntingan | 2000-01-03 | R02 | E02 |
+
+Semua data adalah data dummy. Liputan 3 memakai tanggal hari ini untuk menguji batas: deadline yang sama dengan hari ini belum dianggap terlambat.
+
+| ID | Req | Input | Expected | Actual | Result |
+| --- | --- | --- | --- | --- | --- |
+| T22 | R10 | Masuk sebagai `K01`, ketik `list`, lalu pada `Cari judul` masukkan `WISUDA` | Daftar semua liputan tampil, lalu hasil pencarian hanya memuat `Liputan Wisuda ITS` (huruf besar dan kecil tidak dibedakan) | Daftar lengkap tampil, lalu hasil pencarian hanya memuat `Liputan Wisuda ITS` | Pass |
+| T23 | R10 | Ketik `list`, pada `Cari judul` masukkan spasi saja (`"   "`), lalu masukkan `zzz` | Spasi ditolak dengan `"Kata kunci tidak boleh kosong"` dan prompt diulang. `zzz` menampilkan `"Liputan tidak ditemukan"` | Kedua pesan tampil berurutan tanpa crash | Pass |
+| T24 | R10 | Ketik `list`, lalu tekan Enter kosong pada `Cari judul` | Pencarian dilewati dan aplikasi kembali ke prompt `plot>` | Tidak ada hasil pencarian dan prompt `plot>` tampil kembali | Pass |
+| T25 | R10 | Masuk sebagai `R01`, ketik `list`, lalu cari `seminar` | Menampilkan `"Liputan tidak ditemukan"` karena `Liputan Seminar KPPL` milik `R02`, di luar liputan `R01` (R6) | Menampilkan `"Liputan tidak ditemukan"` dan liputan `R02` tidak tampil | Pass |
+| T38 | R9 | Sebagai `K01`, ketik `delete 5` lalu jawab `n`, ketik `delete 5` lalu tekan Enter kosong, kemudian `list` dan tekan Enter pada prompt pencarian | Prompt `"Hapus liputan 5 (Berita Penyuntingan)? (y/n):"` tampil. Kedua jawaban membatalkan dengan `"Penghapusan dibatalkan"` dan data tidak berubah | Pesan batal tampil dua kali dan `list` masih menampilkan 5 liputan | Pass |
+| T39 | R9, R13 | Ketik `delete 5` lalu jawab `y`, kemudian `add-story` dengan judul `Liputan Baru`, tanggal liputan `2000-01-01`, deadline `2099-12-31`, reporter `r01`, redaktur `e01` | Liputan 5 (berstatus Published) terhapus dengan konfirmasi. Liputan baru bernomor 6 karena nomor 5 tidak dipakai ulang, dan `next_nomor_liputan` menjadi 7 | Tampil `"Liputan 5 dihapus"` dan `"Liputan 6 ditambahkan"`. JSON berisi nomor 1, 2, 3, 4, 6 dengan `next_nomor_liputan` 7 | Pass |
+| T40 | R9 | Sebagai `K01`, ketik `delete abc`, `delete 99`, dan `delete` | Ditolak dengan `"Nomor harus berupa angka"`, `"Liputan tidak ditemukan"`, dan `"Format: delete <nomor>"`, serta data tidak berubah | Ketiga pesan tampil dan jumlah liputan tetap 5 | Pass |
+
 ## Summary
 
 - Run 1 - Sprint 1: 21 test case. 21 pass, 0 fail.
