@@ -87,3 +87,47 @@ Kode berada di folder `src/`.
 | `storage.py` | `default_data()` | Membuat data awal dengan satu koordinator bawaan | R13 |
 | `storage.py` | `load_data()` | Memuat file JSON sesuai aturan penanganan file, termasuk memeriksa tipe data dan field yang diperlukan, dan tidak menimpa file yang tidak valid | R13 |
 | `storage.py` | `save_data()` | Menyimpan data ke file JSON dan melaporkan berhasil atau gagal | R13 |
+
+## Sprint 2 (R7 sampai R12)
+
+### Commands
+
+Sprint 2 menambah empat command dan pencarian pada `list`. Command Sprint 1 tidak berubah. Command yang memerlukan nomor liputan ditulis dalam satu baris bersama argumennya (misalnya `status 2 writing`). Jika argumen kurang, aplikasi menampilkan format perintah yang benar, misalnya "Format: status <nomor> <status>".
+
+| Command | What it does | Example | Role |
+|---------|--------------|---------|------|
+| `list` | Menampilkan daftar liputan sesuai role, lalu menawarkan pencarian judul yang dapat dilewati dengan Enter | `list` | Semua |
+| `status <number> <status>` | Mengubah status liputan miliknya. Reporter: `Writing` atau `Editing`. Redaktur: `Published` | `status 2 writing` | Reporter, Redaktur |
+| `delete <number>` | Menghapus liputan setelah konfirmasi | `delete 3` | Koordinator |
+| `late` | Menampilkan liputan yang lewat deadline | `late` | Koordinator |
+| `remind` | Menampilkan pesan pengingat untuk reporter dan redaktur dari liputan yang lewat deadline | `remind` | Koordinator |
+
+- **Pencarian** bukan perintah terpisah. Setelah daftar tampil, aplikasi menampilkan "Cari judul (Enter untuk lewati):". Enter kosong melewati pencarian. Isian yang hanya berisi spasi ditolak dengan "Kata kunci tidak boleh kosong", lalu aplikasi meminta input kembali. Pencarian tidak membedakan huruf besar dan kecil, mencocokkan sebagian judul, dan hanya mencakup liputan yang boleh dilihat role tersebut. Jika tidak ada yang cocok, aplikasi menampilkan "Liputan tidak ditemukan". Pencarian tidak ditawarkan jika daftar kosong. Karena prompt ini, baris berikutnya setelah `list` dibaca sebagai kata kunci, bukan sebagai perintah.
+- **Status** ditulis tanpa membedakan huruf besar dan kecil dan disimpan dengan huruf awal besar. Pemeriksaan berurutan: nomor berupa angka ("Nomor harus berupa angka"), liputan ada ("Liputan tidak ditemukan"), liputan milik kru ini ("Akses ditolak"), status dikenal ("Status tidak dikenal"), lalu perpindahan sesuai aturan. Perpindahan yang tidak sesuai ditolak dengan "Perpindahan status tidak diizinkan" disertai status yang boleh jika ada. Aplikasi menyimpan perubahan lalu menampilkan konfirmasi.
+- **Redaktur** diperiksa berdasarkan status liputan saat ini: Assigned atau Writing ditolak dengan "Tulisan belum diserahkan reporter", dan Published ditolak dengan "Liputan sudah diterbitkan". Status Editing hanya boleh menjadi Published.
+- **Delete** menampilkan "Hapus liputan <nomor> (<judul>)? (y/n):". Hanya `y` atau `Y` yang menghapus. Jawaban lain membatalkan dengan "Penghapusan dibatalkan" tanpa mengubah data. Liputan dengan status apa pun boleh dihapus.
+- **Lewat deadline** berarti deadline publish lebih awal daripada tanggal hari ini dan status bukan Published. Deadline yang sama dengan hari ini belum terlambat. `late` menampilkan kolom yang sama dengan `list`, diurutkan menurut nomor. Jika tidak ada, aplikasi menampilkan "Tidak ada liputan yang lewat deadline".
+- **Remind** menyusun satu pesan untuk reporter dan satu untuk redaktur pada setiap liputan yang lewat deadline, memakai aturan yang sama dengan `late`. Pesan hanya ditampilkan di terminal dan tidak dikirim. Jika tidak ada, aplikasi menampilkan "Tidak ada pengingat". Format pesan: `Untuk <nama> (<telepon>): Liputan "<judul>" melewati deadline publish <tanggal>. Status saat ini: <status>.`
+- Pesan tambahan di luar `use_cases.md`: "Nomor harus berupa angka", "Status tidak dikenal", "Perpindahan status tidak diizinkan", "Penghapusan dibatalkan", dan format perintah jika argumen kurang.
+
+### Data Storage
+
+Struktur `data/plotion.json` dan aturan file tidak berubah. Perubahan status dan penghapusan liputan disimpan dengan `save_data()` seperti perubahan lain. Jika gagal, aplikasi menampilkan "Gagal menyimpan data. Perubahan tidak tersimpan" dan memulihkan data di memori seperti sebelum perintah.
+
+Menghapus liputan tidak mengubah `next_nomor_liputan`, sehingga nomor yang pernah dipakai tidak dipakai ulang. File tetap valid setelah penghapusan karena `next_nomor_liputan` tetap lebih besar daripada semua `nomor` yang tersisa. Perubahan status hanya mengganti field `status` dengan salah satu dari `Assigned`, `Writing`, `Editing`, atau `Published`.
+
+### Code Structure
+
+Fungsi yang berubah atau ditambah pada Sprint 2:
+
+| File | Function | Job | Req |
+|------|----------|-----|-----|
+| `plotion.py` | `run_command()` | Berubah: memisahkan baris perintah menjadi nama perintah dan argumen, memeriksa hak akses, lalu memanggil fungsi fitur dengan argumennya | R2 |
+| `stories.py` | `list_stories()` | Berubah: setelah daftar tampil, menawarkan pencarian yang dapat dilewati dengan Enter | R6, R10 |
+| `stories.py` | `search_stories()` | Mencari judul yang memuat kata kunci (tanpa membedakan huruf besar dan kecil) dari hasil `visible_stories()` | R10 |
+| `stories.py` | `update_writing_status()` | Reporter mengubah status liputannya: Assigned ke Writing atau Writing ke Editing, dengan pemeriksaan berurutan seperti di atas, lalu menyimpan | R7 |
+| `stories.py` | `update_editing_status()` | Redaktur mengubah status liputannya dari Editing ke Published, dengan pesan khusus untuk status Assigned, Writing, dan Published, lalu menyimpan | R8 |
+| `stories.py` | `delete_story()` | Menghapus liputan setelah konfirmasi tanpa mengubah `next_nomor_liputan`, lalu menyimpan | R9 |
+| `stories.py` | `is_late()` | Menentukan apakah liputan lewat deadline: deadline sebelum tanggal yang diberikan dan status bukan Published. Tanggal hari ini diberikan sebagai parameter agar mudah diuji | R11 |
+| `stories.py` | `list_late_stories()` | Menampilkan liputan yang lewat deadline | R11 |
+| `stories.py` | `show_reminders()` | Menampilkan pesan pengingat beserta nomor telepon untuk reporter dan redaktur dari setiap liputan yang lewat deadline | R12 |
