@@ -1,4 +1,4 @@
-"""Liputan PlotION: tambah, lihat, dan cari liputan (R5, R6, R10)."""
+"""Liputan PlotION: tambah, lihat, cari, dan hapus liputan (R5, R6, R9, R10)."""
 
 from functools import partial
 
@@ -21,6 +21,7 @@ MISSING_CREW_ERROR = (
 STORY_NOT_FOUND_ERROR = "Liputan tidak ditemukan"
 EMPTY_KEYWORD_ERROR = "Kata kunci tidak boleh kosong"
 SEARCH_PROMPT = "Cari judul (Enter untuk lewati): "
+NUMBER_ERROR = "Nomor harus berupa angka"
 
 
 def _to_title(text):
@@ -160,3 +161,36 @@ def list_stories(store, user):
     keyword = _ask_keyword()
     if keyword is not None:
         _show_search_result(store, user, keyword)
+
+
+def _find_story(store, number_text):
+    """Mencari liputan dari nomor yang diketik. Melempar ValueError jika tidak valid."""
+    if not (number_text.isascii() and number_text.isdigit()):
+        raise ValueError(NUMBER_ERROR)
+    number = int(number_text)
+    for story in store["liputan"]:
+        if story["nomor"] == number:
+            return story
+    raise ValueError(STORY_NOT_FOUND_ERROR)
+
+
+def _confirm(prompt):
+    return input(prompt).strip().lower() == "y"
+
+
+def delete_story(store, number_text):
+    """UC08: menghapus liputan setelah konfirmasi (R9). Nomor tidak dipakai ulang."""
+    try:
+        story = _find_story(store, number_text)
+    except ValueError as error:
+        print(error)
+        return
+    if not _confirm(f"Hapus liputan {story['nomor']} ({story['judul']})? (y/n): "):
+        print("Penghapusan dibatalkan")
+        return
+    position = store["liputan"].index(story)
+    del store["liputan"][position]
+    if not save_data(store):
+        store["liputan"].insert(position, story)
+        return
+    print(f"Liputan {story['nomor']} dihapus")
